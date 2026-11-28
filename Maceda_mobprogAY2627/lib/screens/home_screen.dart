@@ -1,8 +1,10 @@
-
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../constants.dart';
 import './newsfeed_screen.dart';
+import './notification_screen.dart';
 import '../widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -15,24 +17,31 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
+  static const _appBarTitles = [APP_NAME, 'Notifications', 'Profile'];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        shadowColor: FB_TEXT_COLOR_WHITE,
+        backgroundColor: FB_BACKGROUND,
+        foregroundColor: FB_LIGHT_PRIMARY,
+        surfaceTintColor: Colors.transparent,
+        systemOverlayStyle: SystemUiOverlayStyle.light,
+        shadowColor: FB_DARK_PRIMARY,
         elevation: 2,
         title: CustomText(
-          text: 'facebook',
+          text: _appBarTitles[_selectedIndex],
           fontSize: ScreenUtil().setSp(25),
-          color: FB_PRIMARY,
-          fontFamily: 'Klavika',
+          color: _selectedIndex == 0 ? FB_PRIMARY : FB_LIGHT_PRIMARY,
+          fontFamily: _selectedIndex == 0 ? 'Klavika' : 'Frutiger',
         ),
       ),
       body: PageView(
         controller: _pageController,
         children: const <Widget>[
           NewsFeedScreen(),
+          NotificationScreen(),
+          Center(child: Text('Profile')),
         ],
         onPageChanged: (page) {
           setState(() {
@@ -41,20 +50,26 @@ class _HomeScreenState extends State<HomeScreen> {
         },
       ),
       bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
         showSelectedLabels: false,
         showUnselectedLabels: false,
         onTap: _onTappedBar,
         items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
         selectedItemColor: FB_PRIMARY,
+        unselectedItemColor: FB_LIGHT_PRIMARY,
+        backgroundColor: FB_SURFACE,
+        selectedIconTheme: const IconThemeData(color: FB_PRIMARY, size: 26),
+        unselectedIconTheme: const IconThemeData(
+          color: FB_LIGHT_PRIMARY,
+          size: 26,
+        ),
         currentIndex: _selectedIndex,
       ),
     );

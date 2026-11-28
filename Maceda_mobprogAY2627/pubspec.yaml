@@ -21,6 +21,8 @@ flutter:
   assets:
     - assets/assets/images/owl.jpg
     - assets/assets/images/ProfileImage.jpg
+    - assets/assets/images/Hamster1.jpg
+    - assets/assets/images/HamsterGon.jpeg
   fonts:
     - family: Klavika
       fonts:

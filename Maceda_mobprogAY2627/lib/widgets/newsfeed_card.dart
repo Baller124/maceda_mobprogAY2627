@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../constants.dart';
 import 'custom_text.dart';
 
@@ -29,9 +28,10 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
 
   @override
   Widget build(BuildContext context) {
-    final likeColor = _isLiked ? FB_PRIMARY : FB_DARK_PRIMARY;
+    final likeIconColor = _isLiked ? FB_PRIMARY : FB_LIGHT_PRIMARY;
 
     return Card(
+      color: FB_SURFACE,
       margin: EdgeInsets.all(ScreenUtil().setSp(10)),
       child: Padding(
         padding: EdgeInsets.all(ScreenUtil().setSp(10)),
@@ -43,7 +43,7 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
               children: [
                 const CircleAvatar(
                   backgroundImage: AssetImage(
-                    'assets/assets/images/ProfileImage.jpg',
+                    'assets/assets/images/Hamster1.jpg',
                   ),
                 ),
                 SizedBox(width: ScreenUtil().setWidth(10)),
@@ -53,7 +53,7 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                     CustomText(
                       text: widget.userName,
                       fontSize: ScreenUtil().setSp(15),
-                      color: Colors.black,
+                      color: FB_LIGHT_PRIMARY,
                       fontWeight: FontWeight.bold,
                     ),
                     Row(
@@ -63,12 +63,12 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                         CustomText(
                           text: widget.date,
                           fontSize: ScreenUtil().setSp(12),
-                          color: Colors.grey,
+                          color: FB_LIGHT_PRIMARY,
                         ),
                         SizedBox(width: ScreenUtil().setWidth(3)),
                         Icon(
                           Icons.public,
-                          color: Colors.grey,
+                          color: FB_LIGHT_PRIMARY,
                           size: ScreenUtil().setSp(15),
                         ),
                       ],
@@ -85,7 +85,7 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
             CustomText(
               text: widget.postContent,
               fontSize: ScreenUtil().setSp(12),
-              color: Colors.black,
+              color: FB_LIGHT_PRIMARY,
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
 
@@ -93,7 +93,7 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                 ? const AspectRatio(
                     aspectRatio: 1,
                     child: Image(
-                      image: AssetImage('assets/assets/images/owl.jpg'),
+                      image: AssetImage('assets/assets/images/HamsterGon.jpeg'),
                       fit: BoxFit.cover,
                     ),
                   )
@@ -108,29 +108,29 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                       _isLiked = !_isLiked;
                     });
                   },
-                  icon: Icon(Icons.thumb_up, color: likeColor),
+                  icon: Icon(Icons.thumb_up, color: likeIconColor),
                   label: CustomText(
                     text: widget.numOfLikes.toString(),
                     fontSize: ScreenUtil().setSp(12),
-                    color: likeColor,
+                    color: FB_LIGHT_PRIMARY,
                   ),
                 ),
                 TextButton.icon(
                   onPressed: () {},
-                  icon: const Icon(Icons.comment, color: FB_DARK_PRIMARY),
+                  icon: const Icon(Icons.comment, color: FB_LIGHT_PRIMARY),
                   label: CustomText(
                     text: 'Comment',
                     fontSize: ScreenUtil().setSp(12),
-                    color: FB_DARK_PRIMARY,
+                    color: FB_LIGHT_PRIMARY,
                   ),
                 ),
                 TextButton.icon(
                   onPressed: () {},
-                  icon: const Icon(Icons.redo, color: FB_DARK_PRIMARY),
+                  icon: const Icon(Icons.redo, color: FB_LIGHT_PRIMARY),
                   label: CustomText(
                     text: 'Share',
                     fontSize: ScreenUtil().setSp(12),
-                    color: FB_DARK_PRIMARY,
+                    color: FB_LIGHT_PRIMARY,
                   ),
                 ),
               ],
@@ -140,18 +140,22 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                 const CircleAvatar(
                   radius: 16,
                   backgroundImage: AssetImage(
-                    'assets/assets/images/ProfileImage.jpg',
+                    'assets/assets/images/Hamster1.jpg',
                   ),
                 ),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Expanded(
                   child: Container(
-                    padding:
-                        EdgeInsets.fromLTRB(ScreenUtil().setSp(10), 0, 0, 0),
+                    padding: EdgeInsets.fromLTRB(
+                      ScreenUtil().setSp(10),
+                      0,
+                      0,
+                      0,
+                    ),
                     alignment: Alignment.centerLeft,
                     height: ScreenUtil().setHeight(25),
                     decoration: BoxDecoration(
-                      color: Colors.grey[200],
+                      color: FB_BACKGROUND,
                       borderRadius: BorderRadius.all(
                         Radius.circular(ScreenUtil().setSp(10)),
                       ),
@@ -159,7 +163,7 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                     child: CustomText(
                       text: 'Write a comment...',
                       fontSize: ScreenUtil().setSp(11),
-                      color: Colors.grey,
+                      color: FB_LIGHT_PRIMARY,
                     ),
                   ),
                 ),
@@ -170,7 +174,7 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
               text: 'View comments',
               fontSize: ScreenUtil().setSp(12),
               fontWeight: FontWeight.bold,
-              color: Colors.black,
+              color: FB_LIGHT_PRIMARY,
             ),
           ],
         ),
